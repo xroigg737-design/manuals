@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetico 2050c - Guia de Manteniment</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1a2e 40%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        a { color: #4fc3f7; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            color: #4fc3f7;
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .back-link:hover { background: rgba(79,195,247,0.1); }
+
+        header {
+            text-align: center;
+            padding: 30px 20px 10px;
+        }
+        header h1 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #fff;
+        }
+        header h1 span {
+            background: linear-gradient(90deg, #4fc3f7, #81d4fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            color: rgba(255,255,255,0.45);
+            font-size: 0.85em;
+            margin-top: 4px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+        }
+
+        /* ===== GUIA RAPIDA ===== */
+        .quick-guide {
+            background: linear-gradient(135deg, rgba(255,215,64,0.08) 0%, rgba(255,170,0,0.04) 100%);
+            border: 2px solid rgba(255,215,64,0.25);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+        .quick-guide h2 {
+            font-size: 1.05em;
+            color: #ffd740;
+            margin-bottom: 6px;
+        }
+        .quick-guide > p {
+            font-size: 0.82em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 16px;
+        }
+        .scenario {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 16px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+        .scenario:hover { background: rgba(0,0,0,0.3); }
+        .scenario-icon { font-size: 1.5em; flex-shrink: 0; line-height: 1; }
+        .scenario-text { flex: 1; }
+        .scenario-q {
+            font-size: 0.88em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+        .scenario-a {
+            font-size: 0.78em;
+            color: rgba(255,255,255,0.55);
+        }
+        .scenario-a strong { color: #ffd740; }
+        .scenario-link {
+            font-size: 0.72em;
+            color: #4fc3f7;
+            margin-top: 4px;
+            display: inline-block;
+        }
+
+        /* ===== ENTENDRE EL SISTEMA ===== */
+        .explainer {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+        .explainer h2 {
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #4fc3f7;
+            margin-bottom: 14px;
+        }
+        .explainer h3 {
+            font-size: 0.82em;
+            color: #81d4fa;
+            margin: 18px 0 8px;
+        }
+        .explainer h3:first-of-type { margin-top: 0; }
+        .explainer p {
+            font-size: 0.85em;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 8px;
+        }
+        .analogy {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 16px;
+            background: rgba(79,195,247,0.06);
+            border: 1px solid rgba(79,195,247,0.12);
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .analogy-icon { font-size: 1.3em; flex-shrink: 0; }
+        .analogy-text {
+            font-size: 0.82em;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        .diagram-part {
+            background: rgba(79,195,247,0.06);
+            border: 1px solid rgba(79,195,247,0.1);
+            border-radius: 10px;
+            padding: 14px 10px;
+        }
+        .diagram-part .icon { font-size: 1.6em; margin-bottom: 6px; }
+        .diagram-part .label {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #81d4fa;
+            font-weight: 700;
+        }
+        .diagram-part .desc {
+            font-size: 0.73em;
+            color: rgba(255,255,255,0.45);
+            margin-top: 4px;
+        }
+
+        /* ===== SECCIONS DE MANTENIMENT ===== */
+        .section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            user-select: none;
+        }
+        .section-header:hover { background: rgba(255,255,255,0.03); }
+        .section-icon { font-size: 1.4em; flex-shrink: 0; }
+        .section-title { font-size: 0.95em; font-weight: 700; color: #fff; flex: 1; }
+        .section-freq {
+            font-size: 0.65em;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+        .freq-regular { background: rgba(102,187,106,0.2); color: #66bb6a; }
+        .freq-when-needed { background: rgba(255,215,64,0.2); color: #ffd740; }
+        .freq-periodic { background: rgba(79,195,247,0.2); color: #4fc3f7; }
+        .freq-emergency { background: rgba(239,83,80,0.2); color: #ef5350; }
+        .section-arrow {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8em;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .section.open .section-arrow { transform: rotate(90deg); }
+        .section-body { display: none; padding: 0 20px 20px; }
+        .section.open .section-body { display: block; }
+
+        /* Quan i per que */
+        .when-why {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .when-box, .why-box {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.82em;
+        }
+        .when-box {
+            background: rgba(102,187,106,0.08);
+            border: 1px solid rgba(102,187,106,0.15);
+        }
+        .when-box .label { color: #66bb6a; font-weight: 700; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .when-box .text { color: rgba(255,255,255,0.65); }
+        .why-box {
+            background: rgba(255,215,64,0.06);
+            border: 1px solid rgba(255,215,64,0.12);
+        }
+        .why-box .label { color: #ffd740; font-weight: 700; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .why-box .text { color: rgba(255,255,255,0.65); }
+
+        .section-body > p, .section-body > .explanation {
+            font-size: 0.85em;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 10px;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .steps li {
+            counter-increment: step;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border-left: 3px solid rgba(79,195,247,0.3);
+            font-size: 0.84em;
+            color: rgba(255,255,255,0.7);
+        }
+        .steps li::before {
+            content: counter(step);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px; height: 22px;
+            border-radius: 50%;
+            background: rgba(79,195,247,0.15);
+            color: #4fc3f7;
+            font-size: 0.75em;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .warning {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(255,170,0,0.08);
+            border: 1px solid rgba(255,170,0,0.2);
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 0.82em;
+            color: #ffcc44;
+        }
+        .warning-icon { font-size: 1.2em; flex-shrink: 0; }
+
+        .tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(102,187,106,0.08);
+            border: 1px solid rgba(102,187,106,0.2);
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 0.82em;
+            color: #a5d6a7;
+        }
+        .tip-icon { font-size: 1.2em; flex-shrink: 0; }
+
+        /* Bypass visual */
+        .bypass-states {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .bypass-state {
+            text-align: center;
+            padding: 14px 10px;
+            border-radius: 10px;
+            border: 1px solid;
+        }
+        .bypass-green { background: rgba(102,187,106,0.1); border-color: rgba(102,187,106,0.25); }
+        .bypass-yellow { background: rgba(255,215,64,0.1); border-color: rgba(255,215,64,0.25); }
+        .bypass-red { background: rgba(239,83,80,0.1); border-color: rgba(239,83,80,0.25); }
+        .bypass-state .color-dot { width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 8px; }
+        .bypass-green .color-dot { background: #66bb6a; }
+        .bypass-yellow .color-dot { background: #ffd740; }
+        .bypass-red .color-dot { background: #ef5350; }
+        .bypass-state .state-name { font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .bypass-green .state-name { color: #66bb6a; }
+        .bypass-yellow .state-name { color: #ffd740; }
+        .bypass-red .state-name { color: #ef5350; }
+        .bypass-state .state-desc { font-size: 0.72em; color: rgba(255,255,255,0.5); }
+        .bypass-state .state-when { font-size: 0.68em; color: rgba(255,255,255,0.35); margin-top: 6px; font-style: italic; }
+
+        /* FAQ */
+        .faq { margin-top: 12px; }
+        .faq-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 12px 0; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-q {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: #81d4fa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .faq-q::before { content: 'Q'; font-size: 0.7em; background: rgba(79,195,247,0.2); padding: 2px 7px; border-radius: 4px; color: #4fc3f7; font-weight: 800; }
+        .faq-a {
+            font-size: 0.82em;
+            color: rgba(255,255,255,0.6);
+            margin-top: 6px;
+            padding-left: 30px;
+        }
+
+        /* Source */
+        .source {
+            text-align: center;
+            margin-top: 32px;
+            padding: 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .source a { font-size: 0.78em; color: rgba(79,195,247,0.6); }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.35em; }
+            .diagram-grid { grid-template-columns: 1fr 1fr; }
+            .bypass-states { grid-template-columns: 1fr; }
+            .when-why { grid-template-columns: 1fr; }
+            .container { padding: 16px 14px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a class="back-link" href="../index.html">&larr; Apps XRoig</a>
+    <h1><span>Kinetico 2050c</span></h1>
+    <div class="subtitle">Descalcificador d'aigua &mdash; Guia pràctica de manteniment</div>
+</header>
+
+<div class="container">
+
+    <!-- ===== GUIA RAPIDA: QUE HE DE FER? ===== -->
+    <div class="quick-guide">
+        <h2>Que he de fer? &mdash; Guia ràpida per situacions</h2>
+        <p>Tria la situació que millor descriu el que necessites. Et portarà a la secció corresponent.</p>
+
+        <a class="scenario" href="#sec-neteja-tanc" onclick="openSection('sec-neteja-tanc')">
+            <span class="scenario-icon">&#128167;</span>
+            <div class="scenario-text">
+                <div class="scenario-q">He buidat el tanc de sal per fer neteja. Ara què faig?</div>
+                <div class="scenario-a">Neteja l'interior, torna a posar sal, i <strong>força una regeneració</strong> perquè el sistema es "renti" amb la sal nova. Mentre no ho facis, l'aigua sortirà dura.</div>
+                <div class="scenario-link">Veure passos complerts &rarr;</div>
+            </div>
+        </a>
+
+        <a class="scenario" href="#sec-salt" onclick="openSection('sec-salt')">
+            <span class="scenario-icon">&#9883;</span>
+            <div class="scenario-text">
+                <div class="scenario-q">Quan he d'afegir sal? I quina sal?</div>
+                <div class="scenario-a">Mira dins el tanc: si <strong>veus l'aigua per sobre de la sal</strong>, cal afegir-ne. Usa sal especial per descalcificadors (pastilles o blocs), <strong>mai sal de roca</strong>.</div>
+                <div class="scenario-link">Veure detalls &rarr;</div>
+            </div>
+        </a>
+
+        <a class="scenario" href="#sec-regen" onclick="openSection('sec-regen')">
+            <span class="scenario-icon">&#8634;</span>
+            <div class="scenario-text">
+                <div class="scenario-q">L'aigua surt dura (no fa escuma, deixa calç). Què faig?</div>
+                <div class="scenario-a">Primer comprova que hi hagi sal al tanc. Si n'hi ha, pot ser que la resina estigui esgotada i calgui <strong>forçar una regeneració manual</strong>. Tambè comprova el by-pass.</div>
+                <div class="scenario-link">Veure com regenerar &rarr;</div>
+            </div>
+        </a>
+
+        <a class="scenario" href="#on-bypass" onclick="document.getElementById('on-bypass').scrollIntoView({behavior:'smooth'});return false;">
+            <span class="scenario-icon">&#128270;</span>
+            <div class="scenario-text">
+                <div class="scenario-q">On és la clau de by-pass? No sé quina és</div>
+                <div class="scenario-a">Està a les canonades d'entrada del descalcificador. Té <strong>3 posicions amb colors</strong>: verd, groc i vermell. T'expliquem on trobar-la i com és.</div>
+                <div class="scenario-link">Veure on és i com funciona &rarr;</div>
+            </div>
+        </a>
+
+        <a class="scenario" href="#sec-bypass" onclick="openSection('sec-bypass')">
+            <span class="scenario-icon">&#8644;</span>
+            <div class="scenario-text">
+                <div class="scenario-q">Necessito tallar l'aigua o saltar-me el descalcificador</div>
+                <div class="scenario-a">La clau de by-pass té <strong>3 posicions amb colors</strong>: verd = tot normal, groc = aigua sense tractar, vermell = aigua tallada.</div>
+                <div class="scenario-link">Veure posicions &rarr;</div>
+            </div>
+        </a>
+
+        <a class="scenario" href="#sec-filter" onclick="openSection('sec-filter')">
+            <span class="scenario-icon">&#9881;</span>
+            <div class="scenario-text">
+                <div class="scenario-q">Ha baixat la pressió de l'aigua a casa</div>
+                <div class="scenario-a">Probablement <strong>el filtre està brut</strong> i cal canviar-lo. Passa cada X mesos depenent de la qualitat de l'aigua.</div>
+                <div class="scenario-link">Veure com canviar el filtre &rarr;</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===== ENTENDRE EL SISTEMA ===== -->
+    <div class="explainer">
+        <h2>Entendre el teu descalcificador (en 2 minuts)</h2>
+
+        <h3>Què fa exactament?</h3>
+        <p>L'aigua de xarxa porta calci i magnesi dissolts (el que en diem "aigua dura"). Aquesta calç és la que embossa aixetes, deixa taques blanques, i fa que el sabó no faci escuma. El descalcificador <strong>elimina el calci i el magnesi</strong> de l'aigua abans que arribi a casa teva.</p>
+
+        <h3>Com ho fa?</h3>
+        <p>Dins dels tancs negres hi ha milions de boletes microscòpiques de <strong>resina</strong>. Aquestes boletes estan carregades de sodi. Quan l'aigua dura passa per la resina, les boletes "atrauen" el calci i el magnesi i els intercanvien per sodi. Resultat: l'aigua que surt ja no porta calç.</p>
+
+        <div class="analogy">
+            <span class="analogy-icon">&#128161;</span>
+            <div class="analogy-text"><strong>Pensa-ho com una esponja:</strong> la resina va "absorbint" la calç de l'aigua. Però com tota esponja, arriba un moment que està plena i no pot absorbir més. Aleshores cal "escórrer-la" per tornar-la a deixar neta. Això és el que fa la <strong>regeneració</strong>.</div>
+        </div>
+
+        <h3>Què és la "regeneració"?</h3>
+        <p>Quan la resina ja ha absorbit massa calci i no pot estoveir més aigua, el sistema es <strong>neteja sol</strong>: fa passar aigua amb sal (salmorra) del tanc blanc per la resina. La sal "expulsa" el calci acumulat i recarrega la resina amb sodi de nou. Això és <strong>regenerar</strong> = rentar la resina amb sal perquè torni a funcionar.</p>
+        <p>El Kinetico 2050c ho fa <strong>automàticament</strong>, sense electricitat, quan detecta que ja has gastat prou aigua. Per això és tan important que <strong>sempre hi hagi sal</strong> al tanc: si no n'hi ha, no es pot regenerar i l'aigua sortirà dura.</p>
+
+        <h3>Per què té 2 tancs negres?</h3>
+        <p>Perquè mentre un tanc es regenera (procés que dura 1-2 hores), l'altre continua donant-te aigua tova. <strong>Mai et quedes sense aigua tova</strong>, ni de dia ni de nit. Quan un acaba de regenerar-se, l'altre entra en servei.</p>
+
+        <h3>Components</h3>
+        <div class="diagram-grid">
+            <div class="diagram-part">
+                <div class="icon">&#9741;</div>
+                <div class="label">2 Tancs de resina</div>
+                <div class="desc">Les "esponges" que treuen la calç. Negres i alts.</div>
+            </div>
+            <div class="diagram-part">
+                <div class="icon">&#9883;</div>
+                <div class="label">Tanc de sal</div>
+                <div class="desc">Recipient blanc on poses la sal. La dissol en aigua per fer salmorra.</div>
+            </div>
+            <div class="diagram-part">
+                <div class="icon">&#9878;</div>
+                <div class="label">Vàlvula de control</div>
+                <div class="desc">El "cervell" mecànic a dalt. Decideix quan regenerar. Funciona sense llum.</div>
+            </div>
+            <div class="diagram-part">
+                <div class="icon">&#8644;</div>
+                <div class="label">Clau de by-pass</div>
+                <div class="desc">Roda o palanca a les canonades d'entrada/sortida. Marca colors verd/groc/vermell.</div>
+            </div>
+            <div class="diagram-part">
+                <div class="icon">&#9881;</div>
+                <div class="label">Filtre d'entrada</div>
+                <div class="desc">Atrapa sorra i partícules. Cal canviar-lo periòdicament.</div>
+            </div>
+            <div class="diagram-part">
+                <div class="icon">&#8634;</div>
+                <div class="label">Indicador de cicle</div>
+                <div class="desc">Un punt a la vàlvula. Si es mou, vol dir que està regenerant.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ON ÉS EL BY-PASS? ===== -->
+    <div class="explainer" id="on-bypass" style="border-color: rgba(102,187,106,0.25); background: linear-gradient(135deg, rgba(102,187,106,0.05) 0%, rgba(255,255,255,0.02) 100%);">
+        <h2 style="color: #66bb6a;">On és la clau de by-pass? (la necessitaràs!)</h2>
+        <p>Moltes instruccions d'aquesta guia et diran "posa el by-pass a GROC" o "torna'l a VERD". Aquí t'expliquem <strong>on trobar-lo i com és</strong>:</p>
+
+        <div class="analogy" style="border-color: rgba(102,187,106,0.2); background: rgba(102,187,106,0.06);">
+            <span class="analogy-icon">&#128270;</span>
+            <div class="analogy-text">
+                <strong>On buscar:</strong> Segueix les canonades d'aigua que van cap als tancs negres del descalcificador. El by-pass està al punt on les canonades <strong>entren i surten del sistema</strong>, normalment a la part de darrere o lateral superior dels tancs, a prop de la vàlvula de control negra.
+            </div>
+        </div>
+
+        <div class="analogy" style="border-color: rgba(102,187,106,0.2); background: rgba(102,187,106,0.06);">
+            <span class="analogy-icon">&#127912;</span>
+            <div class="analogy-text">
+                <strong>Quin aspecte té:</strong> Pot ser una <strong>roda rodona</strong> que gira, o una <strong>palanca/maneta</strong> que es mou entre posicions. El que el fa inconfusible és que té <strong>marques de color</strong> o text amb les posicions:
+                <div style="display:flex; gap:12px; margin-top:10px; flex-wrap:wrap;">
+                    <span style="background:#66bb6a; color:#000; padding:3px 12px; border-radius:6px; font-weight:700; font-size:0.9em;">VERD = IN SERVICE</span>
+                    <span style="background:#ffd740; color:#000; padding:3px 12px; border-radius:6px; font-weight:700; font-size:0.9em;">GROC = BYPASS</span>
+                    <span style="background:#ef5350; color:#fff; padding:3px 12px; border-radius:6px; font-weight:700; font-size:0.9em;">VERMELL = OFF</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="analogy" style="border-color: rgba(102,187,106,0.2); background: rgba(102,187,106,0.06);">
+            <span class="analogy-icon">&#9888;&#65039;</span>
+            <div class="analogy-text">
+                <strong>Nota:</strong> No tots els models tenen el by-pass al mateix lloc ni amb el mateix format. Si no el trobes, mira el manual d'instal·lació del teu model concret o pregunta al teu instal·lador. Un cop l'identifiquis el primer cop, ja no l'oblidaràs!
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SECCIONS DE MANTENIMENT ===== -->
+
+    <!-- 0. NETEJA COMPLETA DEL TANC DE SAL -->
+    <div class="section open" id="sec-neteja-tanc">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#128167;</span>
+            <span class="section-title">Neteja del tanc de sal + tornar a posar en marxa</span>
+            <span class="section-freq freq-periodic">1-2 cops l'any</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="when-why">
+                <div class="when-box">
+                    <div class="label">Quan ho faig?</div>
+                    <div class="text">Cada 6-12 mesos, o si veus fang/brutícia al fons del tanc de sal, o si la sal s'ha solidificat formant una crosta dura.</div>
+                </div>
+                <div class="why-box">
+                    <div class="label">Per què?</div>
+                    <div class="text">Amb el temps, la sal deixa residus i impureses al fons del tanc. Si s'acumulen, la salmorra queda bruta i la regeneració no funciona bé.</div>
+                </div>
+            </div>
+
+            <p><strong>Procés complet pas a pas:</strong></p>
+
+            <ol class="steps">
+                <li><strong>Posa el by-pass a GROC (bypass).</strong> Busca la clau de by-pass a les canonades d'entrada del descalcificador (<a href="#on-bypass" onclick="document.getElementById('on-bypass').scrollIntoView({behavior:'smooth'});return false;" style="color:#4fc3f7;">on és?</a>). Gira-la fins a la posició groga/BYPASS. Així l'aigua de casa segueix funcionant (sense tractar) mentre treballes.</li>
+                <li><strong>Buida la sal que quedi</strong> del tanc blanc. Si n'hi ha poca, treu-la manualment. Si queda molta, pots esperar a que se'n gasti més abans de fer la neteja.</li>
+                <li><strong>Treu l'aigua bruta del fons.</strong> Amb un cubell, esponja o aspirador de líquids. Veuràs un fang groguenc/marronós al fons: és normal, són residus de la sal.</li>
+                <li><strong>Neteja l'interior</strong> amb aigua tèbia i un drap o esponja. No cal productes químics: amb aigua i fregant n'hi ha prou. Aclareix bé.</li>
+                <li><strong>Torna a posar sal nova.</strong> Omple fins a la meitat o dos terços del tanc. Usa sal en pastilles o blocs per a descalcificadors.</li>
+                <li><strong>Afegeix uns litres d'aigua</strong> si el tanc queda molt sec, perquè la sal comenci a dissoldre's i es formi salmorra.</li>
+                <li><strong>Torna el by-pass a VERD (in service).</strong> Gira la mateixa clau de by-pass que has tocat al pas 1 fins a la posició verda/IN SERVICE. Ara l'aigua torna a passar pel descalcificador.</li>
+                <li><strong>Força una regeneració manual</strong> (veure secció següent). Això és IMPORTANT: cal que el sistema renti la resina amb la sal nova perquè l'aigua torni a sortir tova. Si no ho fas, pot trigar hores o dies fins que el sistema decideixi regenerar sol.</li>
+            </ol>
+
+            <div class="tip">
+                <span class="tip-icon">&#9989;</span>
+                <div><strong>Com saps que tot ha anat bé?</strong> Unes hores després de la regeneració, l'aigua de l'aixeta hauria de tornar a fer bona escuma amb sabó i no deixar sensació de calç. Si tens un acumulador d'aigua calenta, pot trigar 1-2 dies a buidar l'aigua dura que tenia dins.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Afegir sal -->
+    <div class="section" id="sec-salt">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#9883;</span>
+            <span class="section-title">Afegir sal al tanc</span>
+            <span class="section-freq freq-regular">Comprovar mensualment</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="when-why">
+                <div class="when-box">
+                    <div class="label">Quan ho faig?</div>
+                    <div class="text">Mira dins el tanc un cop al mes. Si <strong>pots veure l'aigua per sobre de la sal</strong>, o el nivell de sal ha baixat molt, cal afegir-ne.</div>
+                </div>
+                <div class="why-box">
+                    <div class="label">Per què?</div>
+                    <div class="text">Sense sal, el sistema no pot regenerar la resina. Resultat: l'aigua sortirà dura, amb calç, i el descalcificador serà inútil.</div>
+                </div>
+            </div>
+
+            <ol class="steps">
+                <li>Obre la tapa del tanc de sal (el recipient blanc)</li>
+                <li>Mira el nivell: si veus aigua o la sal està per sota d'un terç, afegeix-ne</li>
+                <li>Aboca sal fins que el tanc quedi entre mig i dos terços ple</li>
+                <li>Tanca la tapa. No cal fer res més, el sistema la dissoldrà sol.</li>
+            </ol>
+
+            <div class="warning">
+                <span class="warning-icon">&#9888;</span>
+                <div><strong>Quina sal usar?</strong> Sal en <strong>pastilles</strong> o <strong>blocs</strong> específica per a descalcificadors. La trobaràs a botigues de bricolatge o el teu instal·lador. <strong>MAI sal de roca</strong> (porta terra i sorra que embussen el sistema), ni sal de cuinar, ni sal marina.</div>
+            </div>
+            <div class="tip">
+                <span class="tip-icon">&#9989;</span>
+                <div><strong>No omplis fins a dalt!</strong> Si omples massa, la sal pot compactar-se formant un "pont" dur a la superfície (sembla que hi ha sal, però per sota està buit i no es dissol). Millor omplir fins a la meitat.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Regeneració manual -->
+    <div class="section" id="sec-regen">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#8634;</span>
+            <span class="section-title">Forçar una regeneració manual</span>
+            <span class="section-freq freq-when-needed">Quan l'aigua surt dura</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="when-why">
+                <div class="when-box">
+                    <div class="label">Quan ho faig?</div>
+                    <div class="text">Quan has afegit sal després que el tanc estigués buit, quan acabes de netejar el tanc, o quan notes que l'aigua torna a sortir dura (calç, no fa escuma).</div>
+                </div>
+                <div class="why-box">
+                    <div class="label">Què vol dir "regenerar"?</div>
+                    <div class="text">Significa "rentar la resina amb salmorra" perquè torni a funcionar. Normalment ho fa sol, però pots forçar-ho manualment si no vols esperar.</div>
+                </div>
+            </div>
+
+            <p>Normalment el Kinetico regenera sol, automàticament, quan detecta que ha gastat prou aigua. Però si has buidat el tanc de sal o acabes de fer una neteja, pot ser que la resina ja estigui esgotada i el sistema no sàpiga que ara ja té sal nova. Per això li dius manualment: <strong>"regenera ara"</strong>.</p>
+
+            <p><strong>Com es fa:</strong></p>
+            <ol class="steps">
+                <li>Busca la <strong>vàlvula de control</strong> (la peça negra a dalt dels dos tancs). Veuràs un <strong>cargol</strong> amb un tornavís Phillips/estrella i un <strong>punt indicador</strong> al lateral.</li>
+                <li>Amb un <strong>tornavís d'estrella (#2)</strong>, pressiona el cargol cap avall fermament i gira'l <strong>en sentit horari</strong> (com les agulles del rellotge), lentament.</li>
+                <li>Ves girant fins que el punt indicador arribi a la marca <strong>"BRINE"</strong>. Sentiràs uns <strong>clics</strong> mentre gires (mínim 5).</li>
+                <li>Quan arriba a BRINE, hauries de <strong>sentir aigua corrent</strong> dins el sistema. Això vol dir que la salmorra està rentant la resina. Si no sents aigua, gira una mica més.</li>
+                <li><strong>Espera sense tocar res.</strong> El procés triga entre 15 i 90 minuts. Quan l'aigua deixi de córrer, el tanc s'haurà regenerat.</li>
+                <li>Pots <strong>repetir el procés</strong> un cop més per assegurar que els DOS tancs es regeneren (recorda que en té dos).</li>
+            </ol>
+
+            <div class="tip">
+                <span class="tip-icon">&#9989;</span>
+                <div><strong>No passa res si no ho fas.</strong> El sistema acabarà regenerant sol quan detecti consum d'aigua. Forçar-ho manualment simplement accelera el procés perquè no hagis d'esperar amb aigua dura.</div>
+            </div>
+
+            <div class="warning">
+                <span class="warning-icon">&#9888;</span>
+                <div><strong>Compte:</strong> Si tens un acumulador d'aigua calenta (terme), pot trigar 1-2 dies fins que tota l'aigua dura que ja tenia dins s'hagi renovat per aigua tova.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. By-pass -->
+    <div class="section" id="sec-bypass">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#8644;</span>
+            <span class="section-title">La clau de by-pass (3 colors)</span>
+            <span class="section-freq freq-when-needed">Quan calgui</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <p>La clau de by-pass és com un <strong>semàfor</strong> que controla si l'aigua passa pel descalcificador o no. Té tres posicions amb colors:</p>
+            <div class="bypass-states">
+                <div class="bypass-state bypass-green">
+                    <div class="color-dot"></div>
+                    <div class="state-name">VERD &mdash; In Service</div>
+                    <div class="state-desc">Tot funciona normal. L'aigua passa pel descalcificador i surt tova.</div>
+                    <div class="state-when">Posició habitual del dia a dia.</div>
+                </div>
+                <div class="bypass-state bypass-yellow">
+                    <div class="color-dot"></div>
+                    <div class="state-name">GROC &mdash; Bypass</div>
+                    <div class="state-desc">L'aigua arriba a casa directament, <strong>sense tractar</strong> (dura). El descalcificador queda fora de servei.</div>
+                    <div class="state-when">Quan fas manteniment del descalcificador, o per regar el jardí.</div>
+                </div>
+                <div class="bypass-state bypass-red">
+                    <div class="color-dot"></div>
+                    <div class="state-name">VERMELL &mdash; Off</div>
+                    <div class="state-desc"><strong>Tall total</strong> d'aigua a tota la casa. No entra ni surt res.</div>
+                    <div class="state-when">Només si necessites tallar l'aigua completament (fuites, obres, etc.)</div>
+                </div>
+            </div>
+            <div class="tip">
+                <span class="tip-icon">&#9989;</span>
+                <div><strong>Cas pràctic:</strong> Si has de netejar el tanc de sal, posa-la a <strong>GROC</strong> (tindràs aigua a casa, però dura). Quan acabis, torna-la a <strong>VERD</strong>. Mai a VERMELL si no vols quedar-te sense aigua.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Canvi de filtre -->
+    <div class="section" id="sec-filter">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#9881;</span>
+            <span class="section-title">Canviar el filtre d'entrada</span>
+            <span class="section-freq freq-periodic">Cada 6-12 mesos</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="when-why">
+                <div class="when-box">
+                    <div class="label">Com sé que cal canviar-lo?</div>
+                    <div class="text">Si notes que la <strong>pressió d'aigua ha baixat</strong> progressivament a les aixetes, dutxa, etc. El filtre s'ha anat embussant de partícules.</div>
+                </div>
+                <div class="why-box">
+                    <div class="label">Què és el filtre?</div>
+                    <div class="text">Un cartutx cilíndric que atrapa sorra, sediments i partícules de l'aigua <strong>abans</strong> que entri al descalcificador. Protegeix la resina.</div>
+                </div>
+            </div>
+
+            <p><strong>Procediment:</strong> (si no t'hi veus, demana-ho al teu instal·lador)</p>
+            <ol class="steps">
+                <li>Posa el by-pass a <strong>GROC</strong> (bypass) per tallar l'entrada al descalcificador</li>
+                <li>Obre la <strong>vàlvula d'alleujament de pressió</strong> (la maneta petita, posar a OPEN). Espera 1 minut perquè es despressuritzin les canonades.</li>
+                <li>Desenrosca el <strong>cos del filtre</strong> (la peça inferior) girant en sentit horari vist des de dalt, amb les dues mans. Pot costar una mica.</li>
+                <li>Treu el <strong>cartutx vell</strong> girant-lo. Descarta'l.</li>
+                <li><strong>Neteja la junta tòrica</strong> (l'anell de goma negra) i lubrica-la amb lubricant de silicona.</li>
+                <li>Posa el <strong>cartutx nou</strong> i torna a enroscar el cos del filtre (sentit antihorari). Alinea les fletxes.</li>
+                <li>Tanca la vàlvula d'alleujament (CLOSED)</li>
+                <li>Torna el by-pass a <strong>VERD</strong></li>
+            </ol>
+            <div class="warning">
+                <span class="warning-icon">&#9888;</span>
+                <div><strong>Important:</strong> Lubrica la junta tòrica NOMÉS amb <strong>lubricant de silicona</strong>. Mai vaselina ni greix de base petroli (danya la goma i anul·la la garantia).</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Pont de sal -->
+    <div class="section" id="sec-bridge">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#9888;</span>
+            <span class="section-title">Pont de sal &mdash; la sal s'ha solidificat</span>
+            <span class="section-freq freq-when-needed">Si detectes el problema</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="when-why">
+                <div class="when-box">
+                    <div class="label">Com ho detecto?</div>
+                    <div class="text">Obres el tanc i <strong>sembla que hi ha sal</strong>, però l'aigua surt dura. Si toques la sal amb un pal, notes que és una <strong>crosta dura</strong> i per sota està buit/sense sal dissolta.</div>
+                </div>
+                <div class="why-box">
+                    <div class="label">Què és?</div>
+                    <div class="text">La sal de la superfície s'ha solidificat formant un "pont" que no es dissol. Per sota no es forma salmorra i el sistema no pot regenerar.</div>
+                </div>
+            </div>
+
+            <p><strong>Com solucionar-ho:</strong></p>
+            <ol class="steps">
+                <li>Amb un pal, <strong>mànec d'escombra</strong> o similiar, <strong>punxa la crosta</strong> de sal amb cura fins que es trenqui</li>
+                <li>Remou i trenca els trossos grans perquè puguin dissoldre's</li>
+                <li>Si cal, retira els blocs durs manualment</li>
+            </ol>
+            <div class="tip">
+                <span class="tip-icon">&#9989;</span>
+                <div><strong>Per evitar-ho:</strong> no omplis mai el tanc fins a dalt. Omple fins a la meitat i prou. L'alta humitat i la sal de mala qualitat també afavoreixen els ponts.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Neteja de ferro -->
+    <div class="section" id="sec-iron">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#9874;</span>
+            <span class="section-title">Ferro a l'aigua (taques ataronjades)</span>
+            <span class="section-freq freq-periodic">Si la teva zona té ferro</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="when-why">
+                <div class="when-box">
+                    <div class="label">Com ho sé?</div>
+                    <div class="text">Si veus <strong>taques ataronjades o marronoses</strong> a les aixetes, vàter o pica. O l'aigua té un lleuger color groguenc/ataronjat.</div>
+                </div>
+                <div class="why-box">
+                    <div class="label">Quin problema causa?</div>
+                    <div class="text">El ferro de l'aigua pot anar <strong>embrutant la resina</strong> del descalcificador amb el temps, fent que perdi eficàcia.</div>
+                </div>
+            </div>
+            <p><strong>Solució:</strong> Usa sal que porti additiu netejador de ferro incorporat (per ex: "Kinetico Salt amb Iron Fighter"), o bé afegeix un producte netejador de ferro en pols al tanc de sal quan reomplis. Consulta el teu instal·lador per al producte recomanat per la teva zona.</p>
+        </div>
+    </div>
+
+    <!-- 7. Sanitització -->
+    <div class="section" id="sec-sanitize">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#9763;</span>
+            <span class="section-title">Contaminació de l'aigua (emergència)</span>
+            <span class="section-freq freq-emergency">Només en cas d'alerta</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="when-why">
+                <div class="when-box">
+                    <div class="label">Quan?</div>
+                    <div class="text">Si el municipi envia una <strong>alerta sanitària</strong> ("no beure aigua", "Boil Alert"), si hi ha una avaria a la xarxa, o si un test detecta bactèries a l'aigua.</div>
+                </div>
+                <div class="why-box">
+                    <div class="label">Per què actuar?</div>
+                    <div class="text">El descalcificador NO desinfecta l'aigua. Si entra aigua contaminada, la resina pot quedar infectada.</div>
+                </div>
+            </div>
+            <ol class="steps">
+                <li><strong>Posa el by-pass a GROC immediatament.</strong> Que l'aigua contaminada no passi pel descalcificador.</li>
+                <li>No tornis a posar-lo en servei (VERD) fins que el municipi confirmi que l'aigua torna a ser segura.</li>
+                <li><strong>Truca al teu instal·lador/distribuïdor Kinetico</strong> perquè sanititzin el sistema (desinfecció professional) abans de tornar-lo a usar.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 8. Protecció hivern -->
+    <div class="section" id="sec-cold">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#10052;</span>
+            <span class="section-title">Protecció contra gelades</span>
+            <span class="section-freq freq-when-needed">Hivern</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <p>Si el descalcificador està instal·lat a l'exterior, al garatge, o en qualsevol zona on la temperatura pugui baixar de 0°C, cal protegir-lo contra les gelades. L'aigua dins el sistema es pot congelar i rebentar les canonades o tancs.</p>
+            <div class="warning">
+                <span class="warning-icon">&#9888;</span>
+                <div><strong>La garantia Kinetico NO cobreix danys per congelació.</strong> Aïlla les canonades i el sistema, o consulta el teu instal·lador per mesures de protecció.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section" id="sec-faq">
+        <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="section-icon">&#10067;</span>
+            <span class="section-title">Preguntes freqüents</span>
+            <span class="section-arrow">&#9654;</span>
+        </div>
+        <div class="section-body">
+            <div class="faq">
+                <div class="faq-item">
+                    <div class="faq-q">Sento soroll d'aigua dins el descalcificador. Es normal?</div>
+                    <div class="faq-a">Sí! Vol dir que està regenerant (rentant la resina amb sal). Pot passar a qualsevol hora del dia, no com els models antics que ho feien de nit. Mentre regenera un tanc, l'altre et dona aigua tova.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Sembla que regenera molt sovint. Passa alguna cosa?</div>
+                    <div class="faq-a">El sistema s'ajusta al consum real. Si ha augmentat el consum (convidats a casa, més bugades, piscina...) és normal que regeneri més. Si no has canviat d'hàbits, mira si hi ha alguna fuita (vàter que goteja, aixeta que no tanca bé).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">L'aigua de la dutxa fa sensació "relliscosa". Per què?</div>
+                    <div class="faq-a">Això és bo! L'aigua tova no deixa residus de sabó a la pell. La sensació "relliscosa" és la teva pell neta, sense capa de calç. Necessitaràs menys sabó i xampú.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Puc beure l'aigua del descalcificador?</div>
+                    <div class="faq-a">Sí. L'aigua porta una petita quantitat de sodi afegit (la sal que intercanvia amb el calci). Per a la majoria de persones és insignificant. Si estàs en una dieta molt baixa en sodi, consulta el metge. Per a la millor qualitat, pots afegir un filtre d'osmosi inversa a la cuina.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Puc regar les plantes amb aigua tova?</div>
+                    <div class="faq-a">Millor regar amb aigua sense tractar. Posa el by-pass a GROC per regar, o connecta la mànega a una aixeta que vagi abans del descalcificador. Algunes plantes són sensibles al sodi.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">He posat sal però l'aigua encara surt dura. Què faig?</div>
+                    <div class="faq-a">El sistema pot trigar unes hores a regenerar sol. Si no vols esperar, <strong>força una regeneració manual</strong> (veure secció més amunt). Si ja has regenerat i segueix dura: comprova que no hi hagi un pont de sal, i que el by-pass estigui a VERD.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Font -->
+    <div class="source">
+        <a href="https://www.kinetico.com/media/rrsf5lny/11066p_manual_owners_kinetico_softener_01202020.pdf" target="_blank">Font: Kinetico Premier Series Owner's Manual (PDF oficial)</a>
+        &nbsp;|&nbsp;
+        <a href="https://www.manualslib.com/products/Kinetico-2050c-12103470.html" target="_blank">ManualsLib: Kinetico 2050c</a>
+    </div>
+
+</div>
+
+<script>
+function openSection(id) {
+    // Tanca totes les seccions
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('open'));
+    // Obre la demanada
+    const target = document.getElementById(id);
+    if (target) {
+        target.classList.add('open');
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+}
+</script>
+
+</body>
+</html>
